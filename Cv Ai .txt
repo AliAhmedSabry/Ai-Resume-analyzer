@@ -1,0 +1,4 @@
+1- npm create vite@latest .
+2- npm run dev
+3- npm install -D tw-animate-css
+4- npm install clsx tailwind-merge pdfjs-dist zusta
