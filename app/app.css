@@ -27,11 +27,11 @@ main {
   @apply min-h-screen pt-10;
 }
 h1 {
-  @apply max-sm:text-[3rem] text-6xl  text-gradient leading-tight xl:tracking-[-2px] font-semibold;
+  @apply text-6xl  text-gradient leading-tight tracking-[-2px] font-semibold;
 }
 
 h2 {
-  @apply max-sm:text-xl text-3xl text-dark-200;
+  @apply text-3xl text-dark-200;
 }
 
 label {
@@ -75,17 +75,17 @@ form {
     @apply primary-gradient rounded-full py-4 px-8 cursor-pointer w-[600px] max-md:w-full text-3xl font-semibold text-white;
   }
   .main-section {
-    @apply flex flex-col items-center gap-8 pt-12 max-sm:mx-2 mx-15 pb-5;
+    @apply flex flex-col items-center gap-8 pt-12 mx-15 pb-5;
   }
   .page-heading {
-    @apply flex flex-col items-center gap-8 max-w-4xl text-center max-sm:gap-4;
+    @apply flex flex-col items-center gap-8 max-w-4xl text-center;
   }
   .resumes-section {
-    @apply flex flex-wrap max-md:flex-col max-md:gap-4 gap-6 items-start max-md:items-center w-full max-w-[1850px] justify-evenly;
+    @apply flex flex-wrap max-lg:flex-col gap-6 items-start  w-full max-w-[1850px] justify-evenly;
   }
 
   .resume-card {
-    @apply flex flex-col gap-8 h-[560px] w-[350px] lg:w-[430px] xl:w-[490px] bg-white rounded-2xl p-4;
+    @apply flex flex-col gap-8 h-[560px] w-full lg:w-[450px] xl:w-[490px] bg-white rounded-2xl p-4;
   }
 
   .resume-card-header {
@@ -149,4 +149,141 @@ form {
   to {
     opacity: 1;
   }
+}
+@layer components {
+  .floating-background {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .floating-company {
+    position: absolute;
+    font-size: 48px;
+    font-weight: 700;
+    color: rgba(99, 102, 241, 0.08);
+    white-space: nowrap;
+    animation: floatMove 25s linear infinite;
+    user-select: none;
+  }
+}
+
+@keyframes floatMove {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-60px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+@layer components {
+
+  .floating-bg {
+    @apply fixed inset-0 z-0 overflow-hidden pointer-events-none opacity-0;
+  }
+
+  .fade-in-bg {
+    animation: fadeInAdvanced 2s ease forwards;
+  }
+
+  .floating-gradient {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+            circle at 30% 40%,
+            rgba(139, 92, 246, 0.25),
+            transparent 40%
+    ),
+    radial-gradient(
+            circle at 70% 60%,
+            rgba(99, 102, 241, 0.2),
+            transparent 45%
+    );
+    filter: blur(80px);
+  }
+
+  .floating-company-advanced {
+    position: absolute;
+    font-size: 64px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: rgba(139, 92, 246, 0.07);
+    white-space: nowrap;
+    animation: floatAdvanced 30s ease-in-out infinite;
+    user-select: none;
+  }
+
+  .floating-bubbles span {
+    position: absolute;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(168,85,247,0.3), transparent);
+    filter: blur(60px);
+    animation: bubbleMove 20s ease-in-out infinite;
+  }
+
+  .floating-bubbles span:nth-child(1) {
+    width: 300px;
+    height: 300px;
+    top: 10%;
+    left: 20%;
+  }
+
+  .floating-bubbles span:nth-child(2) {
+    width: 400px;
+    height: 400px;
+    bottom: 10%;
+    right: 20%;
+    animation-delay: 5s;
+  }
+
+  .floating-bubbles span:nth-child(3) {
+    width: 250px;
+    height: 250px;
+    top: 50%;
+    left: 70%;
+    animation-delay: 8s;
+  }
+
+  .floating-bubbles span:nth-child(4) {
+    width: 350px;
+    height: 350px;
+    bottom: 30%;
+    left: 40%;
+    animation-delay: 12s;
+  }
+}
+
+@keyframes fadeInAdvanced {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes floatAdvanced {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-60px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes bubbleMove {
+  0% { transform: scale(1) translateY(0px); }
+  50% { transform: scale(1.2) translateY(-40px); }
+  100% { transform: scale(1) translateY(0px); }
+}
+main {
+  @apply relative z-10;
+}
+.navbar {
+  @apply sticky top-6 z-50
+  flex justify-between items-center
+  rounded-full px-8 py-4
+  max-w-[1200px] mx-auto;
 }
