@@ -1,5 +1,7 @@
 # AI Resume Analyzer
 
+![Project banner](./assets/banner.svg)
+
 An AI-powered resume analyzer web app built with **React Router**.  
 This project is aimed at helping users evaluate resumes against job requirements and improve resume quality.
 
