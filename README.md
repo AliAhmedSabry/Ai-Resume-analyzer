@@ -1,91 +1,40 @@
-<<<<<<< HEAD
-# Welcome to React Router!
+# AI Resume Analyzer
 
-A modern, production-ready template for building full-stack React applications using React Router.
+An AI-powered resume analyzer web app built with **React Router**.  
+This project is aimed at helping users evaluate resumes against job requirements and improve resume quality.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+## Status
+**Work in progress / portfolio project.** The repository contains app code and backend folders, but the setup and AI workflow should be documented further as the project evolves.
 
-## Features
+## Tech Stack
+- React Router (full-stack template)
+- TypeScript / JavaScript (project files)
+- Node.js
+- Docker (Dockerfile included)
 
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
+## What this project is for
+- Upload/review resume content
+- Analyze resume quality and relevance
+- Experiment with AI-assisted resume feedback
 
-## Getting Started
-
-### Installation
-
-Install the dependencies:
-
+## Local Development
 ```bash
 npm install
-```
-
-### Development
-
-Start the development server with HMR:
-
-```bash
 npm run dev
 ```
 
-Your application will be available at `http://localhost:5173`.
-
-## Building for Production
-
-Create a production build:
-
+## Docker
 ```bash
-npm run build
+docker build -t ai-resume-analyzer .
+docker run -p 3000:3000 ai-resume-analyzer
 ```
 
-## Deployment
+## TODO (next improvements)
+- Add screenshots/demo link
+- Document the AI provider/setup (`.env` variables)
+- Document backend/API endpoints
+- Add sample resume + sample job description flow
+- Add clear scoring/matching explanation
 
-### Docker Deployment
-
-To build and run using Docker:
-
-```bash
-docker build -t my-app .
-
-# Run the container
-docker run -p 3000:3000 my-app
-```
-
-The containerized application can be deployed to any platform that supports Docker, including:
-
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
-
-### DIY Deployment
-
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
-
-Make sure to deploy the output of `npm run build`
-
-```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
-
----
-
-Built with ❤️ using React Router.
-=======
-Arabic
->>>>>>> ede1881 (Initial commit)
+## Notes
+This README was cleaned up to replace a broken template/conflicted version and to make the project presentable for portfolio review.
